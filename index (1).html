@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albin Benny - CV</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#ffffff; --text:#1d2433; --accent:#3b6cff; --muted:#5b667a; }
+  body.dark { --bg:#12151f; --card:#1c2130; --text:#eef1f8; --accent:#7ea0ff; --muted:#a3adc2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Segoe UI, Arial, sans-serif; background:var(--bg); color:var(--text); transition:.3s; }
+  header { text-align:center; padding:40px 16px 20px; }
+  header img { width:190px; height:190px; object-fit:cover; border-radius:50%; border:5px solid var(--accent); }
+  h1 { margin:16px 0 4px; }
+  .role { color:var(--muted); }
+  main { max-width:900px; margin:auto; padding:16px; display:grid; gap:16px; grid-template-columns:1fr 1fr; }
+  section { background:var(--card); border-radius:14px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,.08); }
+  section.wide { grid-column:1 / -1; }
+  h2 { margin-top:0; color:var(--accent); }
+  .skills span { display:inline-block; margin:4px; padding:6px 12px; border-radius:20px; background:var(--accent); color:#fff; font-size:.9rem; }
+  button { background:var(--accent); color:#fff; border:0; padding:10px 18px; border-radius:8px; font-size:1rem; cursor:pointer; }
+  #theme { position:fixed; top:12px; right:12px; z-index:10; }
+  a { color:var(--accent); }
+  footer { text-align:center; color:var(--muted); padding:24px; }
+  @media (max-width:700px) { main { grid-template-columns:1fr; } #theme { position:static; margin:12px; } }
+</style>
+</head>
+<body>
+<button id="theme">Dark mode</button>
+<header>
+  <img src="photo.jpg" alt="Photo of Albin Benny in the laboratory">
+  <h1>Albin Benny</h1>
+  <div class="role">AI Systems student, Vilnius Tech</div>
+</header>
+<main>
+  <section class="wide">
+    <h2>About me</h2>
+    <p>I am a student of AI Systems at Vilnius Gediminas Technical University (Vilnius Tech). I am interested in artificial intelligence, programming and building practical software. I enjoy learning new tools and turning ideas into working projects.</p>
+  </section>
+  <section>
+    <h2>Skills</h2>
+    <div class="skills">
+      <span>Python</span><span>AI-assisted programming</span><span>HTML &amp; CSS</span><span>Problem solving</span><span>Teamwork</span><span>English</span>
+    </div>
+  </section>
+  <section>
+    <h2>Achievements</h2>
+    <ul>
+      <li>Studying AI Systems at Vilnius Tech</li>
+      <li>Built an original Python game and packaged it as a Windows .exe using AI assistance</li>
+      <li>Designed and published this personal CV website</li>
+    </ul>
+  </section>
+  <section class="wide">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:mail4albinbenny@gmail.com">mail4albinbenny@gmail.com</a></p>
+    <button id="copy">Copy my email</button>
+    <span id="msg" style="margin-left:10px;color:var(--muted)"></span>
+  </section>
+</main>
+<footer>&copy; 2026 Albin Benny</footer>
+<script>
+  const t = document.getElementById('theme');
+  t.onclick = () => {
+    document.body.classList.toggle('dark');
+    t.textContent = document.body.classList.contains('dark') ? 'Light mode' : 'Dark mode';
+  };
+  document.getElementById('copy').onclick = () => {
+    const email = 'mail4albinbenny@gmail.com';
+    const done = () => { document.getElementById('msg').textContent = 'Email copied!'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done);
+    } else {
+      const i = document.createElement('input');
+      i.value = email; document.body.appendChild(i); i.select();
+      document.execCommand('copy'); i.remove(); done();
+    }
+  };
+</script>
+</body>
+</html>
